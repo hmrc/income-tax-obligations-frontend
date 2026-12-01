@@ -1315,6 +1315,7 @@ optout.confirmedOptOut.next-updates                              = submission de
 
 optout.confirmedOptOut.reportQuarterly                           = Your future obligations
 optout.confirmedOptOut.reportQuarterly.desc1                     = You opted out from the current tax year onwards. If your gross income from self-employment or property, or both, is above the £30,000 threshold, you must start using Making Tax Digital again.
+optout.confirmedOptOut.reportQuarterly.desc2                     = If this happens, we will write to let you know.
 optout.confirmedOptOut.reportQuarterly.example                   = For example, if your income exceeds £30,000 in the {0} to {1} tax year, you’ll be required to use Making Tax Digital for Income Tax from 6 April {2}.
 optout.confirmedOptOut.reportQuarterly.desc3                     = You can find out more about the income threshold in the {0} .
 optout.confirmedOptOut.reportQuarterly.desc3.anchor-text         = guidance on when you’ll need to use Making Tax Digital for Income Tax
