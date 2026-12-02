@@ -26,8 +26,9 @@ import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import play.api.test.Helpers.*
 import testUtils.TestSupport
+import utils.MtdConstants
 
-class ConfirmedOptOutUpdateViewSpec extends TestSupport {
+class ConfirmedOptOutUpdateViewSpec extends TestSupport with MtdConstants {
 
   lazy val mockAppConfig: FrontendAppConfig = app.injector.instanceOf[FrontendAppConfig]
   val confirmedOptOutView: ConfirmedOptOutView = app.injector.instanceOf[ConfirmedOptOutView]
@@ -43,7 +44,9 @@ class ConfirmedOptOutUpdateViewSpec extends TestSupport {
             viewModel = ConfirmedOptOutViewModel(TaxYear(2025,2026),None),
             confirmedOptOutViewScenarios = DefaultValidScenario,
               selfAssessmentTaxReturnLink = mockAppConfig.logInFileSelfAssessmentTaxReturnLink,
-            compatibleSoftwareLink = mockAppConfig.compatibleSoftwareLink
+            compatibleSoftwareLink = mockAppConfig.compatibleSoftwareLink,
+            MtdConstants = getMtdThreshold()
+            
           )
         )
       )

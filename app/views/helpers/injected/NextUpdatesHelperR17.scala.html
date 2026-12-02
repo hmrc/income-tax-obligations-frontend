@@ -45,10 +45,9 @@
         implicitDateFormatter: ImplicitDateFormatterImpl,
         appConfig: FrontendAppConfig
 )
-@(viewModel: NextUpdatesViewModel, optOutProposition: OptOutProposition, isSupportingAgent: Boolean, taxYearStatusesCyNy: (ITSAStatus, ITSAStatus), penaltyAndAppealEnabled: Boolean)(implicit messages: Messages, user: MtdItUser[_])
+@(viewModel: NextUpdatesViewModel, optOutProposition: OptOutProposition, isSupportingAgent: Boolean, taxYearStatusesCyNy: (ITSAStatus, ITSAStatus), penaltyAndAppealEnabled: Boolean, MtdConstants: String)(implicit messages: Messages, user: MtdItUser[_])
 
 @import implicitDateFormatter.longDate
-
 @getMessage(key: String, args: String*) = @{
     messages(s"nextUpdates.r17.tab.$key", args: _*)
 }
@@ -163,7 +162,7 @@
                     itemMsgKeys = Seq(
                         getMessage("businessMayNotBeShown.detail.ul2.text1"),
                         getMessage("businessMayNotBeShown.detail.ul2.text2"),
-                        getMessage("businessMayNotBeShown.detail.ul2.text3")
+                        getMessage("businessMayNotBeShown.detail.ul2.text3", MtdConstants)
                     )
                 ),
                 h3(

@@ -255,7 +255,7 @@
         @messages("reporting.frequency.mandatoryReporting.hasExempt.p1")
     }
 
-    @govukInsetText(InsetText(id = Some("mandatory-reporting-inset"), content = HtmlContent(messages("reporting.frequency.mandatoryReporting.inset.R17"))))
+    @govukInsetText(InsetText(id = Some("mandatory-reporting-inset"), content = HtmlContent(messages("reporting.frequency.mandatoryReporting.inset.R17", viewModel.mtdThreshold))))
 
     @p(id = Some("mandatory-reporting-text-2")){
         @messages("reporting.frequency.mandatoryReporting.hasExempt.p2")
@@ -274,7 +274,7 @@
         @mandatoryReportingHasExempt
     } else {
         @h2(msg = "reporting.frequency.mandatoryReporting.heading.R17", optId = Some("mandatory-reporting-heading"))
-        @govukInsetText(InsetText(id = Some("mandatory-reporting-inset"), content = HtmlContent(messages("reporting.frequency.mandatoryReporting.inset.R17"))))
+        @govukInsetText(InsetText(id = Some("mandatory-reporting-inset"), content = HtmlContent(messages("reporting.frequency.mandatoryReporting.inset.R17", viewModel.mtdThreshold))))
         @p(id = Some("mandatory-reporting-text")){
             @messages("reporting.frequency.mandatoryReporting.p1",
                 s"${dateService.getCurrentTaxYear.startYear - 1}",

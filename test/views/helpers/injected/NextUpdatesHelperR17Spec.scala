@@ -54,7 +54,7 @@ class NextUpdatesHelperR17Spec extends TestSupport {
       nextYearItsaStatus = nextYearStatus
     )
 
-    val html: HtmlFormat.Appendable = nextUpdatesHelper(currentObligations, optOutProposition, false, taxYearStatusesCyNy = (currentYearStatus, nextYearStatus), penaltyAndAppealEnabled = true)
+    val html: HtmlFormat.Appendable = nextUpdatesHelper(currentObligations, optOutProposition, false, taxYearStatusesCyNy = (currentYearStatus, nextYearStatus), penaltyAndAppealEnabled = true, MtdConstants = "£50,000")
 
     val pageDocument: Document = Jsoup.parse(contentAsString(html))
   }

@@ -36,7 +36,7 @@ import models.admin.OptOutFs
 import models.incomeSourceDetails.TaxYear
 import models.obligations.{GroupedObligationsModel, ObligationWithIncomeType, ObligationsModel, ObligationsResponseModel, SingleObligationModel, StatusFulfilled}
 import services.reportingObligations.optOut.{OptOutProposition, OptOutService}
-import services.{DateService, DateServiceInterface, NextUpdatesService}
+import services.{DateService, NextUpdatesService}
 import testConstants.{BaseTestConstants, NextUpdatesTestConstants}
 
 import java.time.LocalDate
@@ -53,7 +53,6 @@ class NextUpdatesControllerSpec extends MockAuthActions
       api.inject.bind[NextUpdatesService].toInstance(mockNextUpdatesService),
       api.inject.bind[OptOutService].toInstance(mockOptOutService),
       api.inject.bind[ITSAStatusConnector].toInstance(mockItsaStatusConnector),
-      api.inject.bind[DateServiceInterface].toInstance(mockDateServiceInjected)
     ).build()
 
   lazy val testNextUpdatesController: NextUpdatesController = app.injector.instanceOf[NextUpdatesController]

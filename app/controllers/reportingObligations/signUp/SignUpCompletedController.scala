@@ -29,6 +29,8 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import views.html.reportingObligations.signUp.SignUpCompletedView
 import services.reportingObligations.signUp.SignUpService
 import utils.reportingObligations.{JourneyCheckerSignUp, ReportingObligationsUtils}
+import utils.MtdConstants
+import services.DateServiceInterface
 
 import javax.inject.Singleton
 import scala.concurrent.{ExecutionContext, Future}
@@ -41,8 +43,9 @@ class SignUpCompletedController @Inject()(val view: SignUpCompletedView,
                                           val itvcErrorHandlerAgent: AgentItvcErrorHandler)
                                          (implicit val appConfig: FrontendAppConfig,
                                           mcc: MessagesControllerComponents,
-                                          val ec: ExecutionContext)
-  extends FrontendController(mcc) with FeatureSwitching with I18nSupport with ReportingObligationsUtils with JourneyCheckerSignUp with Logging{
+                                          val ec: ExecutionContext,
+                                          val dateService: DateServiceInterface)
+  extends FrontendController(mcc) with FeatureSwitching with I18nSupport with ReportingObligationsUtils with JourneyCheckerSignUp with Logging with MtdConstants{
 
   private val errorHandler = (isAgent: Boolean) => if (isAgent) itvcErrorHandlerAgent else itvcErrorHandler
 
@@ -69,7 +72,8 @@ class SignUpCompletedController @Inject()(val view: SignUpCompletedView,
                 signUpTaxYear = signUpTaxYear,
                 isCurrentYear = proposition.isCurrentTaxYear(signUpTaxYear),
                 isCurrentYearAnnual = proposition.currentTaxYear.status == ITSAStatus.Annual,
-                isNextYearMandated = proposition.nextTaxYear.status == ITSAStatus.Mandated
+                isNextYearMandated = proposition.nextTaxYear.status == ITSAStatus.Mandated,
+                MtdConstants = getMtdThreshold()
               )
 
               Ok(view(model))

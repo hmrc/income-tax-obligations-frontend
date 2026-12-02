@@ -30,6 +30,8 @@ import services.{AuditingService, NextUpdatesService}
 import services.reportingObligations.optOut.OptOutService
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
+import utils.MtdConstants
+import services.DateServiceInterface
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -43,14 +45,15 @@ class NextUpdatesController @Inject()(
                                        itvcErrorHandler: ItvcErrorHandler,
                                        optOutService: OptOutService,
                                        val appConfig: FrontendAppConfig,
-                                       val authActions: AuthActions
+                                       val authActions: AuthActions,
+                                       val dateService: DateServiceInterface
                                      )
                                      (
                                        implicit mcc: MessagesControllerComponents,
                                        val agentItvcErrorHandler: AgentItvcErrorHandler,
                                        val ec: ExecutionContext
                                      )
-  extends FrontendController(mcc) with FeatureSwitching with I18nSupport with Logging{
+  extends FrontendController(mcc) with FeatureSwitching with I18nSupport with Logging with MtdConstants {
 
   private def hasAnyIncomeSource(action: => Future[Result])(implicit user: MtdItUser[_], origin: Option[String]): Future[Result] = {
 
@@ -93,7 +96,8 @@ class NextUpdatesController @Inject()(
                     isSupportingAgent = user.isSupportingAgent,
                     origin = origin,
                     taxYearStatusesCyNy = (optOutProposition.currentTaxYear.status, optOutProposition.nextTaxYear.status),
-                    penaltyAndAppealEnabled = isEnabled(PenaltiesAndAppeals)
+                    penaltyAndAppealEnabled = isEnabled(PenaltiesAndAppeals),
+                    MtdConstants = getMtdThreshold()(appConfig)
                   )
                 )
               }
