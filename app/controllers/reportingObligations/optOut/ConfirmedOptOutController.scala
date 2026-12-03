@@ -120,7 +120,7 @@ class ConfirmedOptOutController @Inject()(val authActions: AuthActions,
                   confirmedOptOutViewScenarios = viewScenario,
                   selfAssessmentTaxReturnLink = appConfig.logInFileSelfAssessmentTaxReturnLink,
                   compatibleSoftwareLink = appConfig.compatibleSoftwareLink,
-                  MtdConstants = getMtdThreshold()
+                  mtdConstants = getMtdThreshold()
                 ))
             }
           }

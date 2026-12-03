@@ -40,7 +40,7 @@
     confirmedOptOutViewScenarios: ConfirmedOptOutViewScenarios,
     selfAssessmentTaxReturnLink: String,
     compatibleSoftwareLink: String,
-    MtdConstants: String
+    mtdConstants: String
 )(implicit messages: Messages, user: MtdItUser[_], appConfig: FrontendAppConfig)
 
 @greenPanelScenario1And4() = @{
@@ -89,7 +89,7 @@
     @h2(msg = "optout.confirmedOptOut.scenario1.reporting.obligations.heading", optId = Some("your-reporting-obligations-heading"))
 
     @p(id=Some("use-mtd-in-future")){
-        @messages("optout.confirmedOptOut.scenario1.reporting.obligations.p1", MtdConstants)
+        @messages("optout.confirmedOptOut.scenario1.reporting.obligations.p1", mtdConstants)
     }
 
     @p(id=Some("we-will-let-you-know")){
@@ -97,7 +97,7 @@
     }
 
     @{
-        val content = HtmlContent(messages("optout.confirmedOptOut.scenario1.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, MtdConstants))
+        val content = HtmlContent(messages("optout.confirmedOptOut.scenario1.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, mtdConstants))
         govukInsetText(InsetText(id = Some("gross-income-threshold-warning"), content = content))
     }
 
@@ -122,7 +122,7 @@
        @messages("optout.confirmedOptOut.scenario2.reporting.obligations.p1", viewModel.endYear)
    }
     @p(id=Some("this-could-be-because")){
-        @messages("optout.confirmedOptOut.scenario2.reporting.obligations.p2", MtdConstants)
+        @messages("optout.confirmedOptOut.scenario2.reporting.obligations.p2", mtdConstants)
     }
 
     @p(id=Some("you-can-check-thresholds")){
@@ -144,13 +144,13 @@
     @h2(msg = "optout.confirmedOptOut.scenario3.reporting.obligations.heading", optId = Some("your-reporting-obligations-heading"))
 
     @p(id=Some("use-mtd-in-future")){
-        @messages("optout.confirmedOptOut.scenario3.reporting.obligations.p1", MtdConstants)
+        @messages("optout.confirmedOptOut.scenario3.reporting.obligations.p1", mtdConstants)
     }
     @p(id=Some("we-will-let-you-know")){
        @messages("optout.confirmedOptOut.scenario3.reporting.obligations.p3")
     }
     @{
-        val content = HtmlContent(messages("optout.confirmedOptOut.scenario3.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, MtdConstants))
+        val content = HtmlContent(messages("optout.confirmedOptOut.scenario3.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, mtdConstants))
 
         govukInsetText(InsetText(id = Some("gross-income-threshold-warning"), content = content))
     }
@@ -174,13 +174,13 @@
     @h2(msg = "optout.confirmedOptOut.scenario4.reporting.obligations.heading", optId = Some("your-reporting-obligations-heading"))
 
     @p(id=Some("use-mtd-in-future")){
-        @messages("optout.confirmedOptOut.scenario4.reporting.obligations.p1", MtdConstants)
+        @messages("optout.confirmedOptOut.scenario4.reporting.obligations.p1", mtdConstants)
     }
    @p(id=Some("we-will-let-you-know")){
       @messages("optout.confirmedOptOut.scenario4.reporting.obligations.p3")
    }
     @{
-        val content = HtmlContent(messages("optout.confirmedOptOut.scenario4.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, MtdConstants))
+        val content = HtmlContent(messages("optout.confirmedOptOut.scenario4.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, mtdConstants))
         govukInsetText(InsetText(id = Some("gross-income-threshold-warning"), content = content))
 
     }
@@ -202,13 +202,13 @@
     @h2(msg = "optout.confirmedOptOut.scenario5.reporting.obligations.heading", optId = Some("your-reporting-obligations-heading"))
 
     @p(id=Some("use-mtd-in-future")){
-        @messages("optout.confirmedOptOut.scenario5.reporting.obligations.p1", MtdConstants)
+        @messages("optout.confirmedOptOut.scenario5.reporting.obligations.p1", mtdConstants)
     }
     @p(id=Some("we-will-let-you-know")){
        @messages("optout.confirmedOptOut.scenario5.reporting.obligations.p3")
     }
     @{
-        val content = HtmlContent(messages("optout.confirmedOptOut.scenario5.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, MtdConstants))
+        val content = HtmlContent(messages("optout.confirmedOptOut.scenario5.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, mtdConstants))
         govukInsetText(InsetText(id = Some("gross-income-threshold-warning"), content = content))
     }
 
@@ -234,7 +234,7 @@
    }
 
     @p(){
-        @messages("optout.confirmedOptOut.reportQuarterly.reason-list", MtdConstants)
+        @messages("optout.confirmedOptOut.reportQuarterly.reason-list", mtdConstants)
     }
 
        @p(id=Some("you-can-check-thresholds")){
@@ -289,13 +289,13 @@
         } else {
             @h2(msg = "optout.confirmedOptOut.reportQuarterly")
             @p(){
-                @messages("optout.confirmedOptOut.reportQuarterly.desc1", MtdConstants)
+                @messages("optout.confirmedOptOut.reportQuarterly.desc1", mtdConstants)
             }
 
         @p(){
             @messages("optout.confirmedOptOut.reportQuarterly.desc2")
         }
-            <div class="govuk-inset-text">@messages("optout.confirmedOptOut.reportQuarterly.example", viewModel.startYear, viewModel.endYear, viewModel.nextYear, MtdConstants)</div>
+            <div class="govuk-inset-text">@messages("optout.confirmedOptOut.reportQuarterly.example", viewModel.startYear, viewModel.endYear, viewModel.nextYear, mtdConstants)</div>
 
         }
         @p(){
