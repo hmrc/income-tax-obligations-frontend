@@ -35,7 +35,6 @@ import play.api
 import play.api.Application
 import play.api.http.Status
 import play.api.test.Helpers.{defaultAwaitTimeout, redirectLocation, status}
-import services.DateServiceInterface
 
 import scala.concurrent.Future
 
@@ -44,8 +43,7 @@ class ConfirmedOptOutControllerSpec extends MockAuthActions with MockOptOutServi
   override lazy val app: Application = applicationBuilderWithAuthBindings
     .overrides(
       api.inject.bind[OptOutService].toInstance(mockOptOutService),
-      api.inject.bind[ITSAStatusConnector].toInstance(mockItsaStatusConnector),
-      api.inject.bind[DateServiceInterface].toInstance(mockDateServiceInterface)
+      api.inject.bind[ITSAStatusConnector].toInstance(mockItsaStatusConnector)
     ).build()
 
   lazy val testController: ConfirmedOptOutController = app.injector.instanceOf[ConfirmedOptOutController]

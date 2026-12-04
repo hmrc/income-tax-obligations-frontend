@@ -32,7 +32,6 @@ import play.api.Application
 import play.api.http.Status
 import play.api.http.Status.{INTERNAL_SERVER_ERROR, OK}
 import play.api.test.Helpers.{defaultAwaitTimeout, redirectLocation, status}
-import services.DateServiceInterface
 import services.reportingObligations.signUp.SignUpService
 
 import scala.concurrent.Future
@@ -42,8 +41,7 @@ class SignUpCompletedControllerSpec extends MockAuthActions with MockSignUpServi
   override lazy val app: Application = applicationBuilderWithAuthBindings
     .overrides(
       api.inject.bind[SignUpService].toInstance(mockSignUpService),
-      api.inject.bind[ITSAStatusConnector].toInstance(mockItsaStatusConnector),
-      api.inject.bind[DateServiceInterface].toInstance(mockDateServiceInterface)
+      api.inject.bind[ITSAStatusConnector].toInstance(mockItsaStatusConnector)
     ).build()
 
   lazy val testController = app.injector.instanceOf[SignUpCompletedController]

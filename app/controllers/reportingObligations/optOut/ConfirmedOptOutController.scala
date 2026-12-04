@@ -32,7 +32,8 @@ import services.reportingObligations.optOut.{MultiYearOptOutProposition, OptOutS
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 import utils.reportingObligations.ReportingObligationsUtils
-
+import utils.MtdConstants
+import services.DateServiceInterface
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -45,16 +46,17 @@ class ConfirmedOptOutController @Inject()(val authActions: AuthActions,
                                          )
                                          (implicit val appConfig: FrontendAppConfig,
                                           mcc: MessagesControllerComponents,
-                                          val ec: ExecutionContext
+                                          val ec: ExecutionContext,
+                                          val dateService: DateServiceInterface
                                          )
-  extends FrontendController(mcc) with I18nSupport with FeatureSwitching with ReportingObligationsUtils with Logging {
+  extends FrontendController(mcc) with I18nSupport with FeatureSwitching with ReportingObligationsUtils with Logging with MtdConstants {
 
   private val errorHandler = (isAgent: Boolean) => if (isAgent) itvcErrorHandlerAgent else itvcErrorHandler
 
   private[controllers] def viewScenarioHandler()(
     implicit hc: HeaderCarrier,
     ec: ExecutionContext,
-    mtdItUser: MtdItUser[_]
+    mtdItUser: MtdItUser[_]                                         
   ): Future[ConfirmedOptOutViewScenarios] = {
 
     for {
@@ -117,7 +119,8 @@ class ConfirmedOptOutController @Inject()(val authActions: AuthActions,
                   viewModel = viewModel,
                   confirmedOptOutViewScenarios = viewScenario,
                   selfAssessmentTaxReturnLink = appConfig.logInFileSelfAssessmentTaxReturnLink,
-                  compatibleSoftwareLink = appConfig.compatibleSoftwareLink
+                  compatibleSoftwareLink = appConfig.compatibleSoftwareLink,
+                  mtdConstants = getMtdThreshold()
                 ))
             }
           }

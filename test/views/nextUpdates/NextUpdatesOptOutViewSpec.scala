@@ -104,7 +104,8 @@ class NextUpdatesOptOutViewSpec extends TestSupport {
           "testBackURL",
           isSupportingAgent = isSupportingAgent,
           taxYearStatusesCyNy = (optOutProposition.currentTaxYear.status, optOutProposition.nextTaxYear.status),
-          penaltyAndAppealEnabled = true
+          penaltyAndAppealEnabled = true,
+          MtdConstants = "£50,000"
         )(implicitly, user)
       ))
   }

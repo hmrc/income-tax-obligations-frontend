@@ -24,14 +24,15 @@ case class SignUpCompletedViewModel(isAgent: Boolean,
                                     signUpTaxYear: TaxYear,
                                     isCurrentYear: Boolean,
                                     isCurrentYearAnnual: Boolean,
-                                    isNextYearMandated: Boolean) {
+                                    isNextYearMandated: Boolean,
+                                   MtdConstants: String) {
 
   val messageKey = if (isCurrentYear) "cy" else "ny"
 
   val startYear: String = signUpTaxYear.startYear.toString
   val endYear: String = signUpTaxYear.endYear.toString
   val nextYear: String = signUpTaxYear.nextYear.endYear.toString
-
+  val mtdThreshold:String = MtdConstants
   val updatesAndDeadlinesLink: String = {
     if (isAgent) obligationsRoutes.NextUpdatesController.showAgent().url
     else obligationsRoutes.NextUpdatesController.show().url

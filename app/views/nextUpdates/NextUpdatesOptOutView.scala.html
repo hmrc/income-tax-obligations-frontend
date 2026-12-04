@@ -48,7 +48,8 @@
     isSupportingAgent: Boolean = false,
     origin: Option[String] = None,
     taxYearStatusesCyNy: (ITSAStatus, ITSAStatus),
-    penaltyAndAppealEnabled: Boolean
+    penaltyAndAppealEnabled: Boolean,
+    MtdConstants: String
 )(implicit messages: Messages, user: MtdItUser[_])
 
 @mainTemplate(
@@ -62,7 +63,7 @@
 
     @whatTheUserCanDo
 
-    @nextUpdatesHelperR17(viewModel, optOutProposition, isSupportingAgent, taxYearStatusesCyNy: (ITSAStatus, ITSAStatus), penaltyAndAppealEnabled)
+    @nextUpdatesHelperR17(viewModel, optOutProposition, isSupportingAgent, taxYearStatusesCyNy: (ITSAStatus, ITSAStatus), penaltyAndAppealEnabled, MtdConstants)
 }
 
 @whatTheUserCanDo = {
