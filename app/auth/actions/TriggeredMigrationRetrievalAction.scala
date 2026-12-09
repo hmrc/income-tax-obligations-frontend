@@ -65,7 +65,7 @@ class TriggeredMigrationRetrievalAction @Inject()(
               isItsaStatusVoluntaryOrMandated().flatMap {
                 case Right(false) => confirmIneligibleUser(req, isTriggeredMigrationPage)
                 case Left(errorResult) => {
-                  Future(Left(errorResult))
+                  Future(Left(showErrorPageBasedOnContext(req,"Error retrieving ITSA status during triggered migration retrieval - this could have triggered to prevent an infinite loop")))
                 }
                 case Right(true) =>
                   getYearOfMigration(req).flatMap { taxYearOpt =>
@@ -130,10 +130,7 @@ class TriggeredMigrationRetrievalAction @Inject()(
           case Some(status) if status.itsaStatusDetails.exists(_.exists(_.isMandatedOrVoluntary)) => Future(Right(true))
           case Some(status) if status.itsaStatusDetails.exists(_.exists(!_.isMandatedOrVoluntary)) => Future(Right(false))
           case _ => itsaStatusList.find(_.taxYear == dateService.getCurrentTaxYear.nextYear.shortenTaxYearEnd) match {
-            case Some(_) => {
-              logger.warn("Error retrieving ITSA status - look out for potential loop [OBLIGATIONS FE]")
-              redirectBasedOnUser
-            }
+            case Some(_) => redirectBasedOnUser
             case _ => Future(Left(showErrorPageBasedOnContext(user, "Error retrieving ITSA status during triggered migration retrieval - no current or next year status found")))
           }
         }
