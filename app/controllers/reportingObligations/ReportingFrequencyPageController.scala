@@ -70,7 +70,7 @@ class ReportingFrequencyPageController @Inject()(
             isAnyOfBusinessLatent = user.incomeSources.isAnyOfActiveBusinessesLatent,
             displayManageYourReportingFrequencySection =
               !(optOutProposition.areAllTaxYearsMandated || user.incomeSources.areAllBusinessesCeased),
-            mtdThreshold = getMtdThreshold(),
+            mtdThreshold = getCurrentMtdThreshold(),
             proposition = optOutProposition,
             isSignUpEnabled = isEnabled(SignUpFs),
             isOptOutEnabled = isEnabled(OptOutFs)

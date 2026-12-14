@@ -151,7 +151,7 @@ class ReportingObligationsAuditService @Inject()(
       nino = mtdItUser.nino,
       saUtr = mtdItUser.saUtr,
       userType = mtdItUser.usersRole,
-      grossIncomeThreshold = getMtdThreshold(),
+      grossIncomeThreshold = getCurrentMtdThreshold(),
       crystallisationStatusForPreviousTaxYear = optOutProposition.previousTaxYear.crystallised,
       itsaStatusTable = buildItsaTableContentToCapture(optOutProposition),
       links = links
