@@ -17,6 +17,7 @@
 package utils
 
 import mocks.services.MockDateService
+import models.incomeSourceDetails.TaxYear
 import org.mockito.Mockito.when
 import services.DateService
 import testUtils.TestSupport
@@ -31,7 +32,7 @@ class MtdConstantsSpec extends TestSupport with MockDateService {
 
   "mtdConstants" when {
 
-    "getMtdThreshold is called" should {
+    "getCurrentMtdThreshold and getMtdThreshold is called" should {
 
       "return the base threshold before 6 April 2027" in {
 
@@ -39,18 +40,22 @@ class MtdConstantsSpec extends TestSupport with MockDateService {
         when(mockDateService.getCurrentDate).thenReturn(fakeDate)
 
         mtdConstants.getCurrentMtdThreshold() shouldBe "£50,000"
+        mtdConstants.getMtdThreshold(TaxYear(2026, 2027)) shouldBe "£50,000"
       }
       "return the threshold from 6 April 2027 to 5 April 2028" in {
         val fakeDate = LocalDate.of(2027, 4, 6)
         when(mockDateService.getCurrentDate).thenReturn(fakeDate)
 
         mtdConstants.getCurrentMtdThreshold() shouldBe "£30,000"
+        mtdConstants.getMtdThreshold(TaxYear(2027, 2028)) shouldBe "£30,000"
+
       }
       "return the threshold from 6 April 2028 onwards" in {
         val fakeDate = LocalDate.of(2028, 4, 6)
         when(mockDateService.getCurrentDate).thenReturn(fakeDate)
 
         mtdConstants.getCurrentMtdThreshold() shouldBe "£20,000"
+        mtdConstants.getMtdThreshold(TaxYear(2028, 2029)) shouldBe "£20,000"
       }
     }
   }
