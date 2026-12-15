@@ -45,7 +45,8 @@ class ConfirmedOptOutUpdateViewSpec extends TestSupport with MtdConstants {
             confirmedOptOutViewScenarios = DefaultValidScenario,
               selfAssessmentTaxReturnLink = mockAppConfig.logInFileSelfAssessmentTaxReturnLink,
             compatibleSoftwareLink = mockAppConfig.compatibleSoftwareLink,
-            mtdConstants = getMtdThreshold()
+            mtdConstants = getCurrentMtdThreshold(),
+            calculateThresholds = getMtdThreshold
             
           )
         )

@@ -25,8 +25,9 @@ import play.api.test.Helpers.{contentAsString, defaultAwaitTimeout}
 import controllers.routes as obligationsRoutes
 import controllers.reportingObligations.routes as reportingObligationsRoutes
 import testUtils.TestSupport
+import utils.MtdConstants
 
-class SignUpCompletedViewSpec extends TestSupport {
+class SignUpCompletedViewSpec extends TestSupport with MtdConstants {
 
   object SignUpCompletedViewMessages {
     val currentYearCompletedHeading = "Sign up completed"
@@ -44,14 +45,24 @@ class SignUpCompletedViewSpec extends TestSupport {
 
     val currentYearReportingObligationsHeading = "Your future obligations"
     val currentYearReportingObligationsDesc = "You are now voluntarily signed up from the 2025 to 2026 tax year onwards. If your gross income from self-employment or property, or both, is above the £50,000 threshold, you must start using Making Tax Digital again."
+    val currentYearReportingObligationsDesc2027 = "You are now voluntarily signed up from the 2027 to 2028 tax year onwards. If your gross income from self-employment or property, or both, is above the £30,000 threshold, you must start using Making Tax Digital again."
+
     val currentYearReportingObligationsInset = "For example, if your income exceeds £50,000 in the 2025 to 2026 tax year, you’ll be required to use Making Tax Digital for Income Tax from 6 April 2027."
+    val currentYearReportingObligationsInset2027 = "For example, if your income exceeds £30,000 in the 2027 to 2028 tax year, you’ll be required to use Making Tax Digital for Income Tax from 6 April 2029."
+
     val currentYearReportingObligationsDesc2 = "If this happens, we will write to you to let you know."
     val currentYearReportingObligationsDesc3 = "You can find out more about the income threshold in the guidance on when you’ll need to use Making Tax Digital for Income Tax (opens in new tab)."
 
     val currentYearReportingObligationsMandatedHeading = "Reporting quarterly from next tax year onwards"
     val currentYearReportingObligationsMandatedDesc = "You have just chosen to voluntarily report quarterly for the 2025 to 2026 tax year."
+    val currentYearReportingObligationsMandatedDesc2028 = "You have just chosen to voluntarily report quarterly for the 2027 to 2028 tax year."
+
     val currentYearReportingObligationsMandated= "From 6 April 2026, you’ll be required to send quarterly updates through software compatible with Making Tax Digital for Income Tax."
+    val currentYearReportingObligationsMandated2028 = "From 6 April 2028, you’ll be required to send quarterly updates through software compatible with Making Tax Digital for Income Tax."
+
     val currentYearReportingObligationsMandatedDesc2 = "This is because your gross income from self-employment or property, or both, is above the £50,000 income threshold."
+    val currentYearReportingObligationsMandatedDesc22028 = "This is because your gross income from self-employment or property, or both, is above the £20,000 income threshold."
+
     val currentYearReportingObligationsMandatedDesc3 = "You can find out more about the income threshold in the guidance on when you’ll need to use Making Tax Digital for Income Tax (opens in new tab)."
 
     val nextYearCompletedHeading = "Sign up completed"
@@ -94,10 +105,11 @@ class SignUpCompletedViewSpec extends TestSupport {
       isCurrentYear = isCurrentYear,
       isCurrentYearAnnual = isCurrentYearAnnual,
       isNextYearMandated = isNextYearMandated,
-      MtdConstants = MtdConstants
+      mtdConstants = MtdConstants
     )
+     val mtdThreshold = getMtdThreshold
 
-    val pageDocument: Document = Jsoup.parse(contentAsString(view(model)))
+    val pageDocument: Document = Jsoup.parse(contentAsString(view(model, mtdThreshold)))
   }
 
   "SignUpCompletedView" when {
@@ -138,11 +150,29 @@ class SignUpCompletedViewSpec extends TestSupport {
         pageDocument.getElementById("your-reporting-obligations-desc-3").select("a").attr("href") shouldBe SignUpCompletedViewMessages.criteriaForMtdLink
       }
 
+      "render the correct your reporting obligations section when CY+1 isn't mandated and tax year is 2027-2028" in new Setup(taxYear = TaxYear(2027, 2028), isCurrentYear = true) {
+        pageDocument.getElementById("your-reporting-obligations-heading").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsHeading
+        pageDocument.getElementById("your-reporting-obligations-desc").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsDesc2027
+        pageDocument.getElementById("your-reporting-obligations-inset").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsInset2027
+        pageDocument.getElementById("your-reporting-obligations-desc-2").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsDesc2
+        pageDocument.getElementById("your-reporting-obligations-desc-3").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsDesc3
+        pageDocument.getElementById("your-reporting-obligations-desc-3").select("a").attr("href") shouldBe SignUpCompletedViewMessages.criteriaForMtdLink
+      }
+
       "render the correct your reporting obligations section when CY+1 is mandated" in new Setup(taxYear = TaxYear(2025, 2026), isCurrentYear = true, isNextYearMandated = true) {
         pageDocument.getElementById("your-reporting-obligations-ny-mandated-heading").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsMandatedHeading
         pageDocument.getElementById("your-reporting-obligations-ny-mandated-desc").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsMandatedDesc
         pageDocument.getElementById("your-reporting-obligations-ny-mandated-desc-2").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsMandated
         pageDocument.getElementById("your-reporting-obligations-ny-mandated-desc3").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsMandatedDesc2
+        pageDocument.getElementById("your-reporting-obligations-ny-mandated-desc-4").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsMandatedDesc3
+        pageDocument.getElementById("your-reporting-obligations-ny-mandated-desc-4").select("a").attr("href") shouldBe SignUpCompletedViewMessages.criteriaForMtdLink
+      }
+
+      "render the correct your reporting obligations section when CY+1 is mandated and tax year is 2027-2028" in new Setup(taxYear = TaxYear(2027, 2028), isCurrentYear = true, isNextYearMandated = true) {
+        pageDocument.getElementById("your-reporting-obligations-ny-mandated-heading").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsMandatedHeading
+        pageDocument.getElementById("your-reporting-obligations-ny-mandated-desc").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsMandatedDesc2028
+        pageDocument.getElementById("your-reporting-obligations-ny-mandated-desc-2").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsMandated2028
+        pageDocument.getElementById("your-reporting-obligations-ny-mandated-desc3").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsMandatedDesc22028
         pageDocument.getElementById("your-reporting-obligations-ny-mandated-desc-4").text() shouldBe SignUpCompletedViewMessages.currentYearReportingObligationsMandatedDesc3
         pageDocument.getElementById("your-reporting-obligations-ny-mandated-desc-4").select("a").attr("href") shouldBe SignUpCompletedViewMessages.criteriaForMtdLink
       }

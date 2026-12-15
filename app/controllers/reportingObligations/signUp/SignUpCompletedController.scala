@@ -73,10 +73,10 @@ class SignUpCompletedController @Inject()(val view: SignUpCompletedView,
                 isCurrentYear = proposition.isCurrentTaxYear(signUpTaxYear),
                 isCurrentYearAnnual = proposition.currentTaxYear.status == ITSAStatus.Annual,
                 isNextYearMandated = proposition.nextTaxYear.status == ITSAStatus.Mandated,
-                MtdConstants = getMtdThreshold()
+                mtdConstants = getCurrentMtdThreshold()
               )
 
-              Ok(view(model))
+              Ok(view(model, getMtdThreshold))
             }.getOrElse(errorHandler(isAgent).showInternalServerError())
           }
         }

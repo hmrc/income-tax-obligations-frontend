@@ -23,6 +23,8 @@
 @import controllers.{routes => obligationsRoutes}
 @import controllers.reportingObligations.{routes => reportingObligationRoutes}
 @import auth.MtdItUser
+@import models.incomeSourceDetails.TaxYear
+
 @this(
     mainTemplate: unifiedLayout,
     h1: h1,
@@ -40,7 +42,8 @@
     confirmedOptOutViewScenarios: ConfirmedOptOutViewScenarios,
     selfAssessmentTaxReturnLink: String,
     compatibleSoftwareLink: String,
-    mtdConstants: String
+    mtdConstants: String,
+    calculateThresholds: TaxYear => String
 )(implicit messages: Messages, user: MtdItUser[_], appConfig: FrontendAppConfig)
 
 @greenPanelScenario1And4() = @{
@@ -97,7 +100,7 @@
     }
 
     @{
-        val content = HtmlContent(messages("optout.confirmedOptOut.scenario1.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, mtdConstants))
+        val content = HtmlContent(messages("optout.confirmedOptOut.scenario1.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, calculateThresholds(viewModel.optOutTaxYear)))
         govukInsetText(InsetText(id = Some("gross-income-threshold-warning"), content = content))
     }
 
@@ -122,7 +125,7 @@
        @messages("optout.confirmedOptOut.scenario2.reporting.obligations.p1", viewModel.endYear)
    }
     @p(id=Some("this-could-be-because")){
-        @messages("optout.confirmedOptOut.scenario2.reporting.obligations.p2", mtdConstants)
+        @messages("optout.confirmedOptOut.scenario2.reporting.obligations.p2", calculateThresholds(viewModel.optOutTaxYear.nextYear))
     }
 
     @p(id=Some("you-can-check-thresholds")){
@@ -150,7 +153,7 @@
        @messages("optout.confirmedOptOut.scenario3.reporting.obligations.p3")
     }
     @{
-        val content = HtmlContent(messages("optout.confirmedOptOut.scenario3.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, mtdConstants))
+        val content = HtmlContent(messages("optout.confirmedOptOut.scenario3.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, calculateThresholds(viewModel.optOutTaxYear)))
 
         govukInsetText(InsetText(id = Some("gross-income-threshold-warning"), content = content))
     }
@@ -180,7 +183,7 @@
       @messages("optout.confirmedOptOut.scenario4.reporting.obligations.p3")
    }
     @{
-        val content = HtmlContent(messages("optout.confirmedOptOut.scenario4.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, mtdConstants))
+        val content = HtmlContent(messages("optout.confirmedOptOut.scenario4.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, calculateThresholds(viewModel.optOutTaxYear)))
         govukInsetText(InsetText(id = Some("gross-income-threshold-warning"), content = content))
 
     }
@@ -208,7 +211,7 @@
        @messages("optout.confirmedOptOut.scenario5.reporting.obligations.p3")
     }
     @{
-        val content = HtmlContent(messages("optout.confirmedOptOut.scenario5.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, mtdConstants))
+        val content = HtmlContent(messages("optout.confirmedOptOut.scenario5.reporting.obligations.inset", viewModel.startYear, viewModel.endYear, viewModel.nextYear, calculateThresholds(viewModel.optOutTaxYear)))
         govukInsetText(InsetText(id = Some("gross-income-threshold-warning"), content = content))
     }
 
@@ -234,7 +237,7 @@
    }
 
     @p(){
-        @messages("optout.confirmedOptOut.reportQuarterly.reason-list", mtdConstants)
+        @messages("optout.confirmedOptOut.reportQuarterly.reason-list", calculateThresholds(viewModel.optOutTaxYear.nextYear))
     }
 
        @p(id=Some("you-can-check-thresholds")){
@@ -295,7 +298,7 @@
         @p(){
             @messages("optout.confirmedOptOut.reportQuarterly.desc2")
         }
-            <div class="govuk-inset-text">@messages("optout.confirmedOptOut.reportQuarterly.example", viewModel.startYear, viewModel.endYear, viewModel.nextYear, mtdConstants)</div>
+            <div class="govuk-inset-text">@messages("optout.confirmedOptOut.reportQuarterly.example", viewModel.startYear, viewModel.endYear, viewModel.nextYear, calculateThresholds(viewModel.optOutTaxYear))</div>
 
         }
         @p(){

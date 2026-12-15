@@ -97,7 +97,7 @@ class NextUpdatesController @Inject()(
                     origin = origin,
                     taxYearStatusesCyNy = (optOutProposition.currentTaxYear.status, optOutProposition.nextTaxYear.status),
                     penaltyAndAppealEnabled = isEnabled(PenaltiesAndAppeals),
-                    MtdConstants = getMtdThreshold()(appConfig)
+                    MtdConstants = getCurrentMtdThreshold()(appConfig)
                   )
                 )
               }

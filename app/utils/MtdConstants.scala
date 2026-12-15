@@ -17,6 +17,7 @@
 package utils
 
 import config.FrontendAppConfig
+import models.incomeSourceDetails.TaxYear
 import services.DateServiceInterface
 
 import java.time.LocalDate
@@ -25,13 +26,27 @@ trait MtdConstants {
 
   val dateService: DateServiceInterface
   
-  def getMtdThreshold()(implicit appConfig: FrontendAppConfig): String = {
+  def getCurrentMtdThreshold()(implicit appConfig: FrontendAppConfig): String = {
     val dateThreshold2027 = LocalDate.of(2027, 4, 6)
     val dateThreshold2028 = LocalDate.of(2028, 4, 6)
 
     if (dateService.getCurrentDate.isBefore(dateThreshold2027)) {
       appConfig.preThreshold2027
     } else if (dateService.getCurrentDate.isBefore(dateThreshold2028)) {
+      appConfig.threshold2027
+    } else {
+      appConfig.threshold2028
+    }
+  }
+
+  def getMtdThreshold(taxYear: TaxYear)(implicit appConfig: FrontendAppConfig): String = {
+    val dateThreshold2027 = LocalDate.of(2027, 4, 6)
+    val dateThreshold2028 = LocalDate.of(2028, 4, 6)
+    val taxYearStartDate = taxYear.toFinancialYearStart
+
+    if (taxYearStartDate.isBefore(dateThreshold2027)) {
+      appConfig.preThreshold2027
+    } else if (taxYearStartDate.isBefore(dateThreshold2028)) {
       appConfig.threshold2027
     } else {
       appConfig.threshold2028
