@@ -30,10 +30,10 @@ class CustomerFactsUpdateConnector @Inject()(val http: HttpClientV2,
                                              val appConfig: FrontendAppConfig
                                             )(implicit val ec: ExecutionContext) extends RawResponseReads with Logging {
 
-  def getCustomerFactsUpdateUrl(mtdId: String): String =
+  private def getCustomerFactsUpdateUrl(mtdId: String): String =
     s"${appConfig.incomeTaxBusinessDetailsBaseUrl}/income-tax-business-details/customer-facts/update/$mtdId"
 
-  def isErrorLevelStatus(status: Int): Boolean =
+  private def isErrorLevelStatus(status: Int): Boolean =
     status >= 500 && (status != SERVICE_UNAVAILABLE && status != BAD_GATEWAY)
 
   def updateCustomerFacts(mtdId: String)
