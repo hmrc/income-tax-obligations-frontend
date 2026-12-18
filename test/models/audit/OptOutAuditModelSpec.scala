@@ -159,5 +159,49 @@ class OptOutAuditModelSpec extends TestSupport {
         actual shouldBe expectedModel
       }
     }
+
+    "OptOutCompleteAuditModel" should {
+      "read and write the audit JSON" in {
+        val auditModel = OptOutCompleteAuditModel(
+          saUtr = user.saUtr,
+          credId = user.credId,
+          userType = user.userType,
+          agentReferenceNumber = user.arn,
+          mtditid = user.mtditid,
+          nino = testNino,
+          outcome = List(
+            Outcome(isSuccessful = true, None, None),
+            Outcome(isSuccessful = false, Some("ERROR"), Some("Update failed"))
+          ),
+          optOutRequestedFromTaxYear = "21-22",
+          currentYear = "22-23",
+          `beforeITSAStatusCurrentYear-1` = Voluntary,
+          beforeITSAStatusCurrentYear = NoStatus,
+          `beforeITSAStatusCurrentYear+1` = NoStatus,
+          `afterAssumedITSAStatusCurrentYear-1` = Some(Annual),
+          afterAssumedITSAStatusCurrentYear = None,
+          `afterAssumedITSAStatusCurrentYear+1` = Some(NoStatus),
+          `currentYear-1Crystallised` = false
+        )
+
+        val expectedJson = commonAuditDetails(Individual) ++ Json.obj(
+          "outcome" -> Json.arr(
+            Json.obj("isSuccessful" -> true),
+            Json.obj("isSuccessful" -> false, "failureCategory" -> "ERROR", "failureReason" -> "Update failed")
+          ),
+          "optOutRequestedFromTaxYear" -> "21-22",
+          "currentYear" -> "22-23",
+          "beforeITSAStatusCurrentYear-1" -> "MTD Voluntary",
+          "beforeITSAStatusCurrentYear" -> "No Status",
+          "beforeITSAStatusCurrentYear+1" -> "No Status",
+          "afterAssumedITSAStatusCurrentYear-1" -> "Annual",
+          "afterAssumedITSAStatusCurrentYear+1" -> "No Status",
+          "currentYear-1Crystallised" -> false
+        )
+
+        Json.toJson(auditModel) shouldBe expectedJson
+        expectedJson.as[OptOutCompleteAuditModel] shouldBe auditModel
+      }
+    }
   }
 }

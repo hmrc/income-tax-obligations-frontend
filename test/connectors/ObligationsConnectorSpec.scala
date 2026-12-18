@@ -34,9 +34,8 @@ package connectors
 
 import testConstants.NextUpdatesTestConstants.*
 import play.api.Configuration
-import play.api.http.Status.{FORBIDDEN, NOT_FOUND}
+import play.api.http.Status.{BAD_GATEWAY, BAD_REQUEST, FORBIDDEN, INTERNAL_SERVER_ERROR, NOT_FOUND, OK, SERVICE_UNAVAILABLE}
 import play.api.libs.json.Json
-import play.mvc.Http.Status
 import testConstants.BaseTestConstants.*
 import config.FrontendAppConfig
 import mocks.MockHttpV2
@@ -78,10 +77,10 @@ class ObligationsConnectorSpec extends TestSupport with MockHttpV2 with MockAudi
 
   "getOpenObligations" should {
 
-    val successResponse = HttpResponse(status = Status.OK, json = obligationsDataFromJson, headers = Map.empty)
-    val successResponseBadJson = HttpResponse(status = Status.OK, json = Json.parse("{}"), headers = Map.empty)
-    val emptyResponse = HttpResponse(status = Status.NOT_FOUND, json = Json.parse("{}"), headers = Map.empty)
-    val badResponse = HttpResponse(status = Status.BAD_REQUEST, body = "Error Message")
+    val successResponse = HttpResponse(status = OK, json = obligationsDataFromJson, headers = Map.empty)
+    val successResponseBadJson = HttpResponse(status = OK, json = Json.parse("{}"), headers = Map.empty)
+    val emptyResponse = HttpResponse(status = NOT_FOUND, json = Json.parse("{}"), headers = Map.empty)
+    val badResponse = HttpResponse(status = BAD_REQUEST, body = "Error Message")
 
     val getNextUpdatesTestUrl = s"http://localhost:9999/income-tax-obligations/$testNino/open-obligations"
 
@@ -98,7 +97,7 @@ class ObligationsConnectorSpec extends TestSupport with MockHttpV2 with MockAudi
       setupMockHttpV2Get(s"$getNextUpdatesTestUrl")(badResponse)
 
       val result: Future[ObligationsResponseModel] = connector.getOpenObligations()
-      result.futureValue shouldBe ObligationsErrorModel(Status.BAD_REQUEST, "Error Message")
+      result.futureValue shouldBe ObligationsErrorModel(BAD_REQUEST, "Error Message")
 
     }
 
@@ -106,7 +105,7 @@ class ObligationsConnectorSpec extends TestSupport with MockHttpV2 with MockAudi
       setupMockHttpV2Get(s"$getNextUpdatesTestUrl")(successResponseBadJson)
 
       val result: Future[ObligationsResponseModel] = connector.getOpenObligations()
-      result.futureValue shouldBe ObligationsErrorModel(Status.INTERNAL_SERVER_ERROR, "Json Validation Error. Parsing Next Updates Data Response")
+      result.futureValue shouldBe ObligationsErrorModel(INTERNAL_SERVER_ERROR, "Json Validation Error. Parsing Next Updates Data Response")
 
     }
 
@@ -114,7 +113,7 @@ class ObligationsConnectorSpec extends TestSupport with MockHttpV2 with MockAudi
       setupMockFailedHttpV2Get(s"$getNextUpdatesTestUrl")
 
       val result: Future[ObligationsResponseModel] = connector.getOpenObligations()
-      result.futureValue shouldBe ObligationsErrorModel(Status.INTERNAL_SERVER_ERROR, s"Unexpected future failed error, unknown error")
+      result.futureValue shouldBe ObligationsErrorModel(INTERNAL_SERVER_ERROR, s"Unexpected future failed error, unknown error")
 
     }
 
@@ -128,10 +127,10 @@ class ObligationsConnectorSpec extends TestSupport with MockHttpV2 with MockAudi
 
   "getAllObligations" should {
 
-    val successResponse = HttpResponse(status = Status.OK, json = obligationsDataFromJson, headers = Map.empty)
-    val successResponseBadJson = HttpResponse(status = Status.OK, json = Json.parse("{}"), headers = Map.empty)
-    val badResponse = HttpResponse(status = Status.BAD_REQUEST, body = "Error Message")
-    val emptyResponse = HttpResponse(status = Status.NOT_FOUND, json = Json.parse("{}"), headers = Map.empty)
+    val successResponse = HttpResponse(status = OK, json = obligationsDataFromJson, headers = Map.empty)
+    val successResponseBadJson = HttpResponse(status = OK, json = Json.parse("{}"), headers = Map.empty)
+    val badResponse = HttpResponse(status = BAD_REQUEST, body = "Error Message")
+    val emptyResponse = HttpResponse(status = NOT_FOUND, json = Json.parse("{}"), headers = Map.empty)
 
 
     s"return a valid updates model on a successful response with valid json" in new Setup {
@@ -146,7 +145,7 @@ class ObligationsConnectorSpec extends TestSupport with MockHttpV2 with MockAudi
       setupMockHttpV2Get(s"${connector.getAllObligationsDateRangeUrl(fromDate, toDate, testNino)}")(badResponse)
 
       val result: Future[ObligationsResponseModel] = connector.getAllObligationsDateRange(fromDate, toDate)
-      result.futureValue shouldBe ObligationsErrorModel(Status.BAD_REQUEST, "Error Message")
+      result.futureValue shouldBe ObligationsErrorModel(BAD_REQUEST, "Error Message")
 
     }
 
@@ -154,7 +153,7 @@ class ObligationsConnectorSpec extends TestSupport with MockHttpV2 with MockAudi
       setupMockHttpV2Get(s"${connector.getAllObligationsDateRangeUrl(fromDate, toDate, testNino)}")(successResponseBadJson)
 
       val result: Future[ObligationsResponseModel] = connector.getAllObligationsDateRange(fromDate, toDate)
-      result.futureValue shouldBe ObligationsErrorModel(Status.INTERNAL_SERVER_ERROR, "Json Validation Error. Parsing Next Updates Data Response")
+      result.futureValue shouldBe ObligationsErrorModel(INTERNAL_SERVER_ERROR, "Json Validation Error. Parsing Next Updates Data Response")
 
     }
 
@@ -162,7 +161,7 @@ class ObligationsConnectorSpec extends TestSupport with MockHttpV2 with MockAudi
       setupMockFailedHttpV2Get(s"${connector.getAllObligationsDateRangeUrl(fromDate, toDate, testNino)}")
 
       val result: Future[ObligationsResponseModel] = connector.getAllObligationsDateRange(fromDate, toDate)
-      result.futureValue shouldBe ObligationsErrorModel(Status.INTERNAL_SERVER_ERROR, s"Unexpected failure, unknown error")
+      result.futureValue shouldBe ObligationsErrorModel(INTERNAL_SERVER_ERROR, s"Unexpected failure, unknown error")
 
     }
 
@@ -170,6 +169,48 @@ class ObligationsConnectorSpec extends TestSupport with MockHttpV2 with MockAudi
       setupMockHttpV2Get(s"${connector.getAllObligationsDateRangeUrl(fromDate, toDate, testNino)}")(emptyResponse)
       val result: Future[ObligationsResponseModel] = connector.getAllObligationsDateRange(fromDate, toDate)
       result.futureValue shouldBe ObligationsModel(Seq.empty)
+    }
+  }
+
+  "getFulfilledObligations" should {
+    val successResponse = HttpResponse(status = OK, json = obligationsDataFromJson, headers = Map.empty)
+    val invalidResponse = HttpResponse(status = OK, json = Json.parse("{}"), headers = Map.empty)
+    val url = s"http://localhost:9999/income-tax-obligations/$testNino/fulfilled-obligations/from/2023-04-01/to/2024-05-01"
+
+    "return the obligations for a valid response" in new Setup {
+      setupMockHttpV2Get(url)(successResponse)
+
+      connector.getFulfilledObligations(fromDate, toDate).futureValue shouldBe obligationsDataSelfEmploymentOnlySuccessModel
+    }
+
+    "return an error for invalid JSON" in new Setup {
+      setupMockHttpV2Get(url)(invalidResponse)
+
+      connector.getFulfilledObligations(fromDate, toDate).futureValue shouldBe
+        ObligationsErrorModel(INTERNAL_SERVER_ERROR, "Json Validation Error. Parsing Next Updates Data Response")
+    }
+
+    Seq(NOT_FOUND, FORBIDDEN).foreach { status =>
+      s"return empty obligations for status $status" in new Setup {
+        setupMockHttpV2Get(url)(HttpResponse(status = status, body = ""))
+
+        connector.getFulfilledObligations(fromDate, toDate).futureValue shouldBe ObligationsModel(Seq.empty)
+      }
+    }
+
+    Seq(INTERNAL_SERVER_ERROR, BAD_GATEWAY, SERVICE_UNAVAILABLE).foreach { status =>
+      s"return an error for server status $status" in new Setup {
+        setupMockHttpV2Get(url)(HttpResponse(status = status, body = "Error Message"))
+
+        connector.getFulfilledObligations(fromDate, toDate).futureValue shouldBe ObligationsErrorModel(status, "Error Message")
+      }
+    }
+
+    "return an error when the request fails" in new Setup {
+      setupMockFailedHttpV2Get(url)
+
+      connector.getFulfilledObligations(fromDate, toDate).futureValue shouldBe
+        ObligationsErrorModel(INTERNAL_SERVER_ERROR, "Unexpected future failed error, unknown error")
     }
   }
 }
